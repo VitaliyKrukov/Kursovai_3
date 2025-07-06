@@ -1,8 +1,8 @@
+import time
+
 from src.config import DATA_BASE, EMPLOYERS_LIST
 from src.create_database import CreateDatabase
 from src.dbmanager import DBManager
-import time
-
 from src.hh_api_employer import HHAPIEmployer
 from src.hh_api_vacancy import HHAPIVacancy
 
@@ -107,5 +107,5 @@ def main():
         input("\nНажмите Enter для выхода...")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

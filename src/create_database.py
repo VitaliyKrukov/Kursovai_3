@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS vacancies (
         for vac in vacancys:
             id = vac.get("id")
             name = vac.get("name")
-            url = vac.get("url","")
+            url = vac.get("url", "")
             salary_from = (vac_salary if (vac_salary := vac.get("salary")) is not None else {}).get("from", 0)
             salary_to = (vac_salary if (vac_salary := vac.get("salary")) is not None else {}).get("to", 0)
             requirement = (vac_requirement if (vac_requirement := vac.get("snippet")) is not None else {}).get(

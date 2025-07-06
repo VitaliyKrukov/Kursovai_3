@@ -11,7 +11,7 @@ class DBManager:
         self.database_name = database_name
 
     def get_companies_and_vacancies_count(self) -> list:
-        query_text = """SELECT employers.name, COUNT(vacancies.name) 
+        query_text = """SELECT employers.name, COUNT(vacancies.name)
 FROM employers INNER JOIN vacancies
 ON employers.id = vacancies.employer_id
 GROUP BY employers.name"""
@@ -22,7 +22,7 @@ GROUP BY employers.name"""
         return result
 
     def get_all_vacancies(self) -> list:
-        query_text = """SELECT employers.name, vacancies.name, 
+        query_text = """SELECT employers.name, vacancies.name,
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0),
 vacancies.url
 FROM employers INNER JOIN vacancies
@@ -34,21 +34,21 @@ ON employers.id = vacancies.employer_id"""
         return result
 
     def get_avg_salary(self) -> float:
-        query_text = """SELECT AVG( 
+        query_text = """SELECT AVG(
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0))
 FROM vacancies"""
         rows = self.__get_query(query_text)
         return rows[0][0]
 
     def get_vacancies_with_higher_salary(self) -> list:
-        query_text = """SELECT employers.name, vacancies.name, 
+        query_text = """SELECT employers.name, vacancies.name,
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0),
 vacancies.url
 FROM employers INNER JOIN vacancies
 ON employers.id = vacancies.employer_id
 WHERE
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0) >
-(SELECT AVG( 
+(SELECT AVG(
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0))
 FROM vacancies)"""
         result = []
@@ -57,9 +57,8 @@ FROM vacancies)"""
             result.append({"name": row[0], "name_vacancy": row[1], "salary": row[2], "url": row[3]})
         return result
 
-
     def get_vacancies_with_keyword(self, keyword: str) -> list:
-        query_text = """SELECT employers.name, vacancies.name, 
+        query_text = """SELECT employers.name, vacancies.name,
 COALESCE(CASE WHEN salary_from = 0 THEN salary_to ELSE salary_from END,0),
 vacancies.url
 FROM employers INNER JOIN vacancies
@@ -71,7 +70,6 @@ WHERE vacancies.name ILIKE %s """
         for row in rows:
             result.append({"name": row[0], "name_vacancy": row[1], "salary": row[2], "url": row[3]})
         return result
-
 
     def __get_query(self, query_text: str, vars: Optional[tuple] = None) -> list:
         load_dotenv()

@@ -1,4 +1,3 @@
-from src.config import EMPLOYERS_LIST
 from src.head_hunter_api import HeadHunterAPI
 
 
