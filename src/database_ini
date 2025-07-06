@@ -1,0 +1,5 @@
+[postgresql]
+host=localhost
+user=postgres
+password=654321
+port=5432
