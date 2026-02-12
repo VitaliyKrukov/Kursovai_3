@@ -1,4 +1,4 @@
-from src.config import URL_EMP, HEADERS_EMP, PARAMS_EMP
+from src.config import HEADERS_EMP, PARAMS_EMP, URL_EMP
 from src.head_hunter_api import HeadHunterAPI
 
 

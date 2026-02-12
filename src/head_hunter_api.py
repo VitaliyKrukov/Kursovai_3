@@ -1,6 +1,6 @@
 import requests
 
-from src.config import URL_VAC, HEADERS_VAC, PARAMS_VAC
+from src.config import HEADERS_VAC, PARAMS_VAC, URL_VAC
 
 
 class HeadHunterAPI:

@@ -20,3 +20,4 @@ EMPLOYERS_LIST = [
     "15478",
     "205152",
 ]
+DATA_BASE = "hh_vacancies"
